@@ -3307,7 +3307,7 @@
       "type": "script_cmd",
       "id": 219,
       "legacy_name": "TextStarterPokemon",
-      "description": "Stores the name of the player' starter Pok\u00e9mon in String Buffer",
+      "description": "Stores the name of the player's starter Pok\u00e9mon in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -3319,7 +3319,7 @@
       "type": "script_cmd",
       "id": 220,
       "legacy_name": "TextRivalStarter",
-      "description": "Stores the name of the rival' starter Pok\u00e9mon in String Buffer",
+      "description": "Stores the name of the rival's starter Pok\u00e9mon in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -3331,7 +3331,7 @@
       "type": "script_cmd",
       "id": 221,
       "legacy_name": "TextCounterpartStarter",
-      "description": "Stores the name of the counterpart' starter Pok\u00e9mon in String Buffer",
+      "description": "Stores the name of the counterpart's starter Pok\u00e9mon in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -12496,7 +12496,7 @@
       "type": "script_cmd",
       "id": 826,
       "legacy_name": "CMD_826",
-      "description": "nan",
+      "description": "Anchors a menu window to the right side of the screen.",
       "params": [
         {
           "name": "rightSide",
@@ -12522,7 +12522,7 @@
       "type": "script_cmd",
       "id": 828,
       "legacy_name": "TextItemLowercase",
-      "description": "Stores Item's lowercase name in String Buffer",
+      "description": "Stores Item's lowercase name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -12530,7 +12530,7 @@
         },
         {
           "name": "item",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
@@ -12539,7 +12539,7 @@
       "type": "script_cmd",
       "id": 829,
       "legacy_name": "TextItemPlural",
-      "description": "Stores Item's plural noun in String Buffer",
+      "description": "Stores Item's plural noun in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -12556,7 +12556,7 @@
       "type": "script_cmd",
       "id": 830,
       "legacy_name": "CMD_830",
-      "description": "???",
+      "description": "Stores underground Goods' name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -12564,7 +12564,7 @@
         },
         {
           "name": "underground_goods",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
@@ -12573,7 +12573,7 @@
       "type": "script_cmd",
       "id": 831,
       "legacy_name": "CMD_831",
-      "description": "???",
+      "description": "Stores underground Traps' name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -12581,7 +12581,7 @@
         },
         {
           "name": "underground_trap",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
@@ -12590,7 +12590,7 @@
       "type": "script_cmd",
       "id": 832,
       "legacy_name": "CMD_832",
-      "description": "???",
+      "description": "Stores underground Items' name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -12598,7 +12598,7 @@
         },
         {
           "name": "underground_treasure",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
@@ -12607,23 +12607,23 @@
       "type": "script_cmd",
       "id": 833,
       "legacy_name": "CMD_833",
-      "description": "???",
+      "description": "Stores Pok\u00e9mon's name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
           "type": "u8"
         },
         {
-          "name": "???",
-          "type": "u16"
+          "name": "pok\u00e9mon",
+          "type": "flex"
         },
         {
-          "name": "???",
+          "name": "unused",
           "type": "u16",
           "default": "0"
         },
         {
-          "name": "???",
+          "name": "unused",
           "type": "u8",
           "default": "0"
         }
@@ -12634,7 +12634,7 @@
       "type": "script_cmd",
       "id": 834,
       "legacy_name": "CMD_834",
-      "description": "???",
+      "description": "Stores the name of the counterpart's starter Pok\u00e9mon and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -12647,7 +12647,7 @@
       "type": "script_cmd",
       "id": 835,
       "legacy_name": "CMD_835",
-      "description": "???",
+      "description": "Stores Accessory's name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -12655,7 +12655,7 @@
         },
         {
           "name": "accessory",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
@@ -12664,7 +12664,7 @@
       "type": "script_cmd",
       "id": 836,
       "legacy_name": "TextTrainerClass",
-      "description": "Stores Trainer class' lowercase noun in String Buffer",
+      "description": "Stores Trainer class' lowercase noun and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -12672,7 +12672,7 @@
         },
         {
           "name": "trainer_class",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
@@ -12689,7 +12689,7 @@
         },
         {
           "name": "seal",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."

@@ -1061,11 +1061,11 @@
         }
       ]
     },
-    "PlayFanfare": {
+    "PlaySE": {
       "type": "script_cmd",
       "id": 73,
       "legacy_name": "PlayFanfare",
-      "description": "Plays Sound",
+      "description": "Plays a sound effect without interrupting the current music.",
       "params": [
         {
           "name": "sound",
@@ -1073,7 +1073,7 @@
         }
       ]
     },
-    "StopFanfare": {
+    "StopSE": {
       "type": "script_cmd",
       "id": 74,
       "legacy_name": "StopFanfare",
@@ -1085,7 +1085,7 @@
         }
       ]
     },
-    "WaitFanfare": {
+    "WaitSE": {
       "type": "script_cmd",
       "id": 75,
       "legacy_name": "WaitFanfare",
@@ -1120,11 +1120,11 @@
       "description": "Waits the current cry to finish",
       "params": []
     },
-    "PlaySound": {
+    "PlayFanfare": {
       "type": "script_cmd",
       "id": 78,
       "legacy_name": "PlaySound",
-      "description": "Pauses current music, then Plays Sound",
+      "description": "Pauses the current music and then plays a sound effect.",
       "params": [
         {
           "name": "sound",
@@ -1132,11 +1132,11 @@
         }
       ]
     },
-    "WaitSound": {
+    "WaitFanfare": {
       "type": "script_cmd",
       "id": 79,
       "legacy_name": "WaitSound",
-      "description": "Waits for Sound to finish, then resumes music",
+      "description": "Waits for Fanfare and its fade out to finish, then resumes background music.",
       "params": []
     },
     "PlayMusic": {
@@ -3020,7 +3020,7 @@
       "type": "script_cmd",
       "id": 216,
       "legacy_name": "TextTrainer",
-      "description": "Stores Trainer's name in String Buffer",
+      "description": "Stores Trainer Class's name in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -3073,7 +3073,7 @@
       "type": "script_cmd",
       "id": 219,
       "legacy_name": "TextStarterPokemon",
-      "description": "Stores the name of the player' starter Pok\u00e9mon in String Buffer",
+      "description": "Stores the name of the player's starter Pok\u00e9mon in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -3085,7 +3085,7 @@
       "type": "script_cmd",
       "id": 220,
       "legacy_name": "TextRivalStarter",
-      "description": "Stores the name of the rival' starter Pok\u00e9mon in String Buffer",
+      "description": "Stores the name of the rival's starter Pok\u00e9mon in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -3097,7 +3097,7 @@
       "type": "script_cmd",
       "id": 221,
       "legacy_name": "TextCounterpartStarter",
-      "description": "Stores the name of the counterpart' starter Pok\u00e9mon in String Buffer",
+      "description": "Stores the name of the counterpart's starter Pok\u00e9mon in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -9965,11 +9965,11 @@
       ],
       "notes": "The scope mode prevents the game from doing certain actions (like resetting system flags) when changing map, and probably it's related with more things."
     },
-    "TextItemLowercase": {
+    "BufferItemNameWithArticle": {
       "type": "script_cmd",
       "id": 708,
       "legacy_name": "TextItemLowercase",
-      "description": "Stores Item's lowercase name in String Buffer; International release exclusive.",
+      "description": "Stores Item's lowercase name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -9977,16 +9977,16 @@
         },
         {
           "name": "item",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
     },
-    "TextItemPlural": {
+    "BufferItemNamePlural": {
       "type": "script_cmd",
       "id": 709,
       "legacy_name": "TextItemPlural",
-      "description": "Stores Item's plural noun in String Buffer; International release exclusive.",
+      "description": "Stores Item's plural noun in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -9994,16 +9994,16 @@
         },
         {
           "name": "item",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
     },
-    "CMD_710": {
+    "BufferUndergroundGoodsNameWithArticle": {
       "type": "script_cmd",
       "id": 710,
       "legacy_name": "CMD_710",
-      "description": "nan",
+      "description": "Stores underground Goods' name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -10011,16 +10011,16 @@
         },
         {
           "name": "underground_goods",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
     },
-    "IsCommGameCodePlatinum": {
+    "BufferUndergroundTrapNameWithArticle": {
       "type": "script_cmd",
       "id": 711,
       "legacy_name": "CMD_711",
-      "description": "nan",
+      "description": "Stores underground Traps' name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -10028,16 +10028,16 @@
         },
         {
           "name": "underground_trap",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
     },
-    "OpenFrontierRecordsApp": {
+    "BufferUndergroundItemNameWithArticle": {
       "type": "script_cmd",
       "id": 712,
       "legacy_name": "CMD_712",
-      "description": "nan",
+      "description": "Stores underground Items' name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -10045,41 +10045,41 @@
         },
         {
           "name": "underground_treasure",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
     },
-    "InitPersistedMapFeaturesForEternaGym": {
+    "BufferSpeciesNameWithArticle": {
       "type": "script_cmd",
       "id": 713,
       "legacy_name": "CMD_713",
-      "description": "nan",
+      "description": "Stores Pok\u00e9mon's name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
           "type": "u8"
         },
         {
-          "name": "???",
+          "name": "pok\u00e9mon",
+          "type": "flex"
+        },
+        {
+          "name": "unused",
           "type": "u16"
         },
         {
-          "name": "???",
-          "type": "u16"
-        },
-        {
-          "name": "???",
+          "name": "unused",
           "type": "u8"
         }
       ],
       "notes": "International release exclusive."
     },
-    "AdvanceEternaGymClock": {
+    "BufferPlayerCounterpartStarterSpeciesNameWithArticle": {
       "type": "script_cmd",
       "id": 714,
       "legacy_name": "CMD_714",
-      "description": "nan",
+      "description": "Stores the name of the counterpart's starter Pok\u00e9mon and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -10088,11 +10088,11 @@
       ],
       "notes": "International release exclusive."
     },
-    "CountRepeatedSpeciesInParty": {
+    "BufferAccessoryNameWithArticle": {
       "type": "script_cmd",
       "id": 715,
       "legacy_name": "CMD_715",
-      "description": "nan",
+      "description": "Stores Accessory's name and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -10100,16 +10100,16 @@
         },
         {
           "name": "accessory",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
     },
-    "TextTrainerClass": {
+    "BufferTrainerClassNameWithArticle": {
       "type": "script_cmd",
       "id": 716,
       "legacy_name": "TextTrainerClass",
-      "description": "Stores Trainer class' lowercase noun in String Buffer, International release exclusive.",
+      "description": "Stores Trainer Class's lowercase noun and prefixed article in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -10117,16 +10117,16 @@
         },
         {
           "name": "trainer_class",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
     },
-    "TextSealPlural": {
+    "BufferBallSealNamePlural": {
       "type": "script_cmd",
       "id": 717,
       "legacy_name": "TextSealPlural",
-      "description": "Stores Seal's plural noun in String Buffer; International release exclusive.",
+      "description": "Stores Seal's plural noun in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -10134,16 +10134,16 @@
         },
         {
           "name": "seal",
-          "type": "u16"
+          "type": "flex"
         }
       ],
       "notes": "International release exclusive."
     },
-    "TextCapitalize": {
+    "CapitalizeFirstLetter": {
       "type": "script_cmd",
       "id": 718,
       "legacy_name": "TextCapitalize",
-      "description": "Capitalizes the string currently stored in String Buffer; International release exclusive.",
+      "description": "Capitalizes the string currently stored in String Buffer.",
       "params": [
         {
           "name": "string_buffer",
@@ -10152,27 +10152,27 @@
       ],
       "notes": "International release exclusive."
     },
-    "BattleHallCheckUsingSameSpeciesAsPartner": {
+    "SetMenuXOriginSide": {
       "type": "script_cmd",
       "id": 719,
       "legacy_name": "CMD_719",
-      "description": "nan",
+      "description": "Anchors a menu window to the right side of the screen.",
       "params": [
         {
-          "name": "???",
+          "name": "rightSide",
           "type": "u8"
         }
       ],
       "notes": "International release exclusive."
     },
-    "GetBattleHallSelectedSlots": {
+    "SetMenuYOriginSide": {
       "type": "script_cmd",
       "id": 720,
       "legacy_name": "CMD_720",
       "description": "nan",
       "params": [
         {
-          "name": "???",
+          "name": "bottomSide",
           "type": "u8"
         }
       ],
