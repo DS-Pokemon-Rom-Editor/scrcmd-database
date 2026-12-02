@@ -121,6 +121,19 @@ def test_parse_params_empty():
     print("  [PASS] Empty params parsing")
 
 
+def test_parse_params_strips_trailing_comments():
+    """Regression test: pokeheartgold's `.macro GoToIfLt dest // LESS THAN`."""
+    for params_str in ("dest // LESS THAN", "dest ; LESS THAN"):
+        params = parse_params(params_str)
+        assert [p.name for p in params] == ["dest"], (
+            f"{params_str!r}: got {[p.name for p in params]}"
+        )
+
+    assert parse_params("// only a comment") == []
+
+    print("  [PASS] Trailing comments stripped from params")
+
+
 def test_extract_macros_no_params():
     """Test extracting macros with no parameters (regression test for newline bug)."""
     content = """
@@ -1212,7 +1225,7 @@ def run_all_tests():
     test_parse_scrcmd_inc_skips_script_entry_end_helper_macro()
     test_compare_macros_with_db_does_not_readd_existing_call_common_script_wrapper()
     test_extract_macros_for_db_resolves_macro_calls_to_existing_db_command_names()
-    test_upsert_imported_macro_reuses_existing_equivalent_macro_alias()
+    test_upsert_imported_macro_renames_equivalent_alias_to_decomp_name()
     test_update_db_from_sync_resolves_split_opcode_pairs_in_one_pass()
     test_compare_macros_with_db_prefers_opcode_owner_for_primitive_sync()
     test_update_db_from_sync_preserves_order_and_existing_description_on_rename()
@@ -1232,6 +1245,7 @@ def run_all_tests():
     test_parse_params_comma_separated()
     test_parse_params_mixed_defaults()
     test_parse_params_empty()
+    test_parse_params_strips_trailing_comments()
 
     print()
 

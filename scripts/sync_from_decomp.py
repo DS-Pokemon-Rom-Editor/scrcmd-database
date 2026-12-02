@@ -293,14 +293,14 @@ def parse_params(params_str: str) -> list[MacroParam]:
     - "param1 param2" (space-separated)
     - "name = default" (default values)
     - "name=default" (default values, no spaces)
-    - Strip comments starting with ;
+    - Strip comments starting with ; or // (pokeheartgold's script.inc uses //)
     """
     if not params_str:
         return []
 
     # Strip comments
-    if ";" in params_str:
-        params_str = params_str.split(";", 1)[0]
+    for marker in (";", "//"):
+        params_str = params_str.split(marker, 1)[0]
 
     params_str = params_str.strip()
     if not params_str:
