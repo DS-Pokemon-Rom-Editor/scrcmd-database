@@ -4,7 +4,7 @@
     "generated_at": "2026-04-12T19:04:03.549169+00:00",
     "generated_from": "platinum_scrcmd_database.json",
     "decomp_repo": "pret/pokeplatinum",
-    "decomp_commit": "c248fb3f8cc9934ded800e489567c5c0eeee92eb"
+    "decomp_commit": "27d419a6588771fdef357c8129840139e7d052ab"
   },
   "commands": {
     "Noop": {
@@ -7130,14 +7130,14 @@
         }
       ]
     },
-    "ScrCmd_1E1": {
+    "BattleTower_SendCommMessage": {
       "type": "script_cmd",
       "id": 481,
       "legacy_name": "CMD_481",
       "description": "nan",
       "params": [
         {
-          "name": "???",
+          "name": "command",
           "type": "flex",
           "access": "read"
         },
@@ -7174,25 +7174,25 @@
         }
       ]
     },
-    "ScrCmd_1E3": {
+    "GetBattleTowerMatchIndices": {
       "type": "script_cmd",
       "id": 483,
       "legacy_name": "CMD_483",
       "description": "nan",
       "params": [
         {
-          "name": "???",
+          "name": "rank",
           "type": "var",
           "access": "must_write"
         },
         {
-          "name": "???",
+          "name": "opponentIdx",
           "type": "var",
           "access": "must_write"
         }
       ]
     },
-    "ScrCmd_1E4": {
+    "BattleTower_CheckHasMatchListData": {
       "type": "script_cmd",
       "id": 484,
       "legacy_name": "CMD_484",
@@ -9686,7 +9686,7 @@
       "description": "nan",
       "params": [
         {
-          "name": "dest_var",
+          "name": "varID",
           "type": "var"
         },
         {
@@ -11912,15 +11912,16 @@
         }
       ]
     },
-    "ScrCmd_30E": {
+    "OpenIntroMessageScreen": {
       "type": "script_cmd",
       "id": 782,
       "legacy_name": "CMD_782",
       "description": "nan",
       "params": [
         {
-          "name": "variable",
-          "type": "u16"
+          "name": "destVar",
+          "type": "var",
+          "default": "VAR_RESULT"
         }
       ]
     },
@@ -14173,7 +14174,7 @@
         "SetSignpostCommand SIGNPOST_CMD_SCROLL_IN",
         "WaitForSignpostDone",
         "GetSignpostInput VAR_RESULT",
-        "Common_HandleSignpostInput"
+        "CallCommonScript 2000"
       ]
     },
     "ShowArrowSign": {
@@ -14189,7 +14190,7 @@
         "SetSignpostCommand SIGNPOST_CMD_SCROLL_IN",
         "WaitForSignpostDone",
         "GetSignpostInput VAR_RESULT",
-        "Common_HandleSignpostInput"
+        "CallCommonScript 2000"
       ]
     },
     "ShowLandmarkSign": {
@@ -14205,7 +14206,7 @@
         "SetSignpostCommand SIGNPOST_CMD_SCROLL_IN",
         "WaitForSignpostDone",
         "GetSignpostInput VAR_RESULT",
-        "Common_HandleSignpostInput"
+        "CallCommonScript 2000"
       ]
     },
     "ShowScrollingSign": {
@@ -14221,7 +14222,7 @@
         "SetSignpostCommand SIGNPOST_CMD_SCROLL_IN",
         "WaitForSignpostDone",
         "DrawSignpostScrollingMessage $messageID, VAR_RESULT",
-        "Common_HandleSignpostInput"
+        "CallCommonScript 2000"
       ]
     },
     "ApplyFreeCameraMovement": {
@@ -15456,7 +15457,7 @@
         "PlaySE SEQ_SE_CONFIRM",
         "LockAll",
         "FacePlayer",
-        "Common_VendorGreeting",
+        "CallCommonScript 2019",
         "CloseMessageWithoutErasing",
         "PokeMartCommon $unused",
         "ReleaseAll"
@@ -15474,7 +15475,7 @@
         "PlaySE SEQ_SE_CONFIRM",
         "LockAll",
         "FacePlayer",
-        "Common_VendorGreeting",
+        "CallCommonScript 2019",
         "CloseMessageWithoutErasing",
         "PokeMartSpecialties $martID",
         "ReleaseAll"

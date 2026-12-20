@@ -6,6 +6,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 
+import sync_from_decomp
 from sync_from_decomp import (
     MacroExpansion,
     MacroParam,
@@ -15,6 +16,7 @@ from sync_from_decomp import (
     build_id_to_name_map,
     compare_macros_with_db,
     detect_wrapper_macro,
+    expand_global_script_labels,
     extract_first_opcode,
     extract_macros_for_db,
     extract_macros,
@@ -330,6 +332,45 @@ def test_parse_scrcmd_symbol_table_from_script_commands_header():
     )
 
     print("  [PASS] SCRCMD symbol table parsing")
+
+
+def test_expand_global_script_labels_numbers_labels_like_labelscan():
+    """Global script labels in scrcmd.inc become the IDs the decomp's build assigns."""
+    files = {
+        sync_from_decomp.PLATINUM_SCRIPT_RANGES_URL: """
+#define SCRIPT_ID_OFFSET_COMMON_SCRIPTS 2000
+#define SCRIPT_ID_OFFSET_LATER_COPY     2900
+#define SCRIPT_RANGE_TABLE(Entry) \\
+    Entry(SCRIPT_ID_OFFSET_COMMON_SCRIPTS, scripts_common, TEXT_BANK_COMMON_STRINGS) \\
+    Entry(SCRIPT_ID_OFFSET_LATER_COPY,     scripts_common, TEXT_BANK_COMMON_STRINGS)
+""",
+        sync_from_decomp.PLATINUM_GLOBAL_SCRIPT_URL.format("common"): """
+    ScriptEntry CommonScript_Greeting
+    ScriptEntry CommonScript_GreetingGeneric
+    ScriptEntryEnd
+    ScriptEntry CommonScript_AfterEnd
+""",
+    }
+    scrcmd = """#include "res/field/maps/scripts_common.h"
+
+    .macro Greet
+    CallCommonScript CommonScript_GreetingGeneric
+    CallCommonScript CommonScript_Greeting
+    CallCommonScript CommonScript_AfterEnd
+    .endm
+"""
+    original = sync_from_decomp.fetch_url
+    sync_from_decomp.fetch_url = files.get
+    try:
+        expanded = expand_global_script_labels(scrcmd)
+    finally:
+        sync_from_decomp.fetch_url = original
+
+    assert "CallCommonScript 2001\n" in expanded, expanded
+    assert "CallCommonScript 2000\n" in expanded, expanded
+    assert "CallCommonScript CommonScript_AfterEnd\n" in expanded, expanded
+
+    print("  [PASS] Global script labels expand to script IDs")
 
 
 def test_extract_symbolic_opcode_and_first_opcode():
@@ -1216,6 +1257,7 @@ def run_all_tests():
     """Run all test cases."""
     print("Running macro parsing tests...\n")
     test_parse_scrcmd_symbol_table_from_script_commands_header()
+    test_expand_global_script_labels_numbers_labels_like_labelscan()
     test_extract_symbolic_opcode_and_first_opcode()
     test_parse_scrcmd_inc_with_symbolic_opcode()
     test_parse_movement_action_table_uses_line_order()

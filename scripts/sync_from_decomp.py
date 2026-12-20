@@ -36,6 +36,8 @@ DECOMP_SOURCES = {
 
 PLATINUM_SCRCMD_HEADER_URL = "https://raw.githubusercontent.com/pret/pokeplatinum/main/include/data/scripts/scrcmd.h"
 PLATINUM_MOVEMENT_ACTIONS_URL = "https://raw.githubusercontent.com/pret/pokeplatinum/main/generated/movement_actions.txt"
+PLATINUM_SCRIPT_RANGES_URL = "https://raw.githubusercontent.com/pret/pokeplatinum/main/include/constants/field/script_ranges.h"
+PLATINUM_GLOBAL_SCRIPT_URL = "https://raw.githubusercontent.com/pret/pokeplatinum/main/res/field/scripts/{}.s"
 
 # Helper/utility macro names to skip (they don't emit actual script commands)
 SKIP_MACROS = {
@@ -623,6 +625,77 @@ def get_platinum_scrcmd_symbol_table() -> dict[str, int] | None:
 
     mapping = parse_scrcmd_symbol_table(header_content)
     return mapping or None
+
+
+def parse_script_range_offsets(script_ranges_content: str) -> dict[str, int]:
+    """
+    Map each global script file in pokeplatinum's SCRIPT_RANGE_TABLE to its first script ID.
+
+    A file listed more than once keeps its first entry, like the decomp's build.
+    """
+    defines = {
+        name: int(value)
+        for name, value in re.findall(
+            r"^#define\s+(SCRIPT_ID_OFFSET_\w+)\s+(\d+)",
+            script_ranges_content,
+            re.MULTILINE,
+        )
+    }
+    offsets: dict[str, int] = {}
+    for define, file in re.findall(
+        r"Entry\(\s*(SCRIPT_ID_OFFSET_\w+)\s*,\s*(scripts_\w+)\s*,",
+        script_ranges_content,
+    ):
+        offsets.setdefault(file, defines[define])
+    return offsets
+
+
+def scan_global_script_labels(script_content: str, offset: int) -> dict[str, int]:
+    """Number a global script file's ScriptEntry labels like the decomp's labelscan.py."""
+    labels: dict[str, int] = {}
+    index = 0
+    for line in script_content.splitlines():
+        if re.match(r"\s*ScriptEntryEnd\b", line):
+            break
+        match = re.match(r"\s*ScriptEntry\s+(\w+)", line)
+        if match:
+            labels[match.group(1)] = offset + index
+            index += 1
+    return labels
+
+
+def expand_global_script_labels(scrcmd_content: str) -> str:
+    """
+    Replace global script labels in pokeplatinum's scrcmd.inc with their script IDs.
+
+    The decomp's build generates `res/field/maps/scripts_<name>.h` with one
+    define per label. The database has no such constants, so its macros get
+    the numbers.
+    """
+    included = re.findall(
+        r'^#include\s+"res/field/maps/(scripts_\w+)\.h"',
+        scrcmd_content,
+        re.MULTILINE,
+    )
+    if not included:
+        return scrcmd_content
+
+    script_ranges_content = fetch_url(PLATINUM_SCRIPT_RANGES_URL)
+    if not script_ranges_content:
+        raise RuntimeError("could not fetch pokeplatinum's script ranges")
+    offsets = parse_script_range_offsets(script_ranges_content)
+
+    script_ids: dict[str, int] = {}
+    for file in included:
+        script_content = fetch_url(
+            PLATINUM_GLOBAL_SCRIPT_URL.format(file.removeprefix("scripts_"))
+        )
+        if not script_content:
+            raise RuntimeError(f"could not fetch pokeplatinum's {file}")
+        script_ids.update(scan_global_script_labels(script_content, offsets[file]))
+
+    label_pattern = re.compile(r"\b(" + "|".join(map(re.escape, script_ids)) + r")\b")
+    return label_pattern.sub(lambda m: str(script_ids[m.group(1)]), scrcmd_content)
 
 
 def parse_movement_action_table(movement_actions_content: str) -> dict[str, int]:
@@ -3619,6 +3692,8 @@ def import_decomp_data(db_path: Path) -> bool:
 
     sources = DECOMP_SOURCES[version]
     scrcmd_content = fetch_url(sources["scrcmd"]) if "scrcmd" in sources else None
+    if scrcmd_content and version == "Platinum":
+        scrcmd_content = expand_global_script_labels(scrcmd_content)
 
     sync_database(db, sources, version, scrcmd_content)
     if scrcmd_content:
