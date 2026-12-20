@@ -2206,7 +2206,7 @@
       "type": "script_cmd",
       "id": 151,
       "legacy_name": "GivePokemonEgg",
-      "description": "Gives a Pok\u00e9mon egg received from Location text slot at text bank #435",
+      "description": "Gives a Pok\u00e9mon egg received from Location text slot at text bank #384",
       "params": [
         {
           "name": "pok\u00e9mon",

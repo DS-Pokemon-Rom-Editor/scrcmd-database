@@ -1908,7 +1908,7 @@
       "parameters": [2, 2],
       "parameter_types": ["Pokemon", "Flex"],
       "parameter_values": ["Flex: Pokémon", "Flex: Location"],
-      "description": "Gives a Pokémon egg received from Location text slot at text bank #435"
+      "description": "Gives a Pokémon egg received from Location text slot at text bank #384"
     },
     "0x0098": {
       "name": "ReplaceMove",
