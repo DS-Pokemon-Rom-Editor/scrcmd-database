@@ -894,7 +894,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Variable is stored in ScrReg 0."
@@ -1649,7 +1650,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -1733,7 +1735,8 @@
         },
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Both Item and Amount are flexible, but if you use CommonScript 0x7F1 after that (as it is meant to be) you must place these two values in 0x8004 and 0x8005 in order to make the script work properly."
@@ -1754,7 +1757,8 @@
         },
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -1774,7 +1778,8 @@
         },
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -1794,7 +1799,8 @@
         },
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Even if the Amount to check for is 0, the check will return 0 if you don't have the item at all."
@@ -1827,7 +1833,8 @@
         },
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Items = 0\nMedicine = 1\nPoke Balls = 2\nTMs & HMs = 3\nBerries = 4\nMail = 5\nBattle Items = 6\nKey Items = 7"
@@ -2050,7 +2057,8 @@
         },
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Gets used when deciding when to let Gym Leaders appear in the overworld for a photo shoot after they are defeated in the Dojo, in the Dojo itself, etc."
@@ -2116,7 +2124,8 @@
         },
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Example: Sabrina in Olivine Harbor (Script File 153, Script 7). Used frequently by Gym Leaders appearing in the overworld."
@@ -2567,7 +2576,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -2603,7 +2613,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "var"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Values 0 is for normal form, value 1 for riding the bike, value 2 for surfing,  value 3 for Rocket clothing"
@@ -2873,7 +2884,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "var"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -3096,7 +3108,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "var"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -3864,7 +3877,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "var"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -3995,7 +4009,8 @@
         },
         {
           "name": "variable",
-          "type": "var"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -4381,7 +4396,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "var"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -4658,7 +4674,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -4710,7 +4727,8 @@
         },
         {
           "name": "variable",
-          "type": "var"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "It will return 0 if Pok\u00e9mon is an egg."
@@ -4739,7 +4757,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "var"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -5066,7 +5085,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "The different values are:\n0: From 04:00 AM to 09:59 AM (Morning)\n1: From 10:00 AM to 04:59 PM (Noon)\n2: From 05:00 PM to 07:59 PM (Evening)\n3: From 08:00 PM to 11:59 PM (Night)\n4: From 00:00 AM to 03:59 AM (Midnight)"
@@ -5184,7 +5204,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Predicted. Seeing up gives 0, seeing down gives 1, seeing left gives 2 and seeing right gives 3."
@@ -6822,7 +6843,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Value 0 is the first possible value and it's for Sunday."
@@ -7089,7 +7111,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -7289,7 +7312,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -7406,7 +7430,8 @@
         },
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -7460,7 +7485,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -7571,7 +7597,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Predicted."
@@ -8755,7 +8782,8 @@
       "params": [
         {
           "name": "result",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -9565,7 +9593,8 @@
         },
         {
           "name": "result",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -9779,7 +9808,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "NONE                    = 0\nWIN                     = 1\nLOSE                    = 2\nDRAW                    = 3\nMON CAUGHT              = 4\nPLAYER FLED             = 5\nMON FLED                = 6"
@@ -10119,7 +10149,8 @@
         },
         {
           "name": "var_1",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -10380,7 +10411,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -10409,7 +10441,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ]
     },
@@ -10421,7 +10454,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Supposed."
@@ -10642,7 +10676,8 @@
       "params": [
         {
           "name": "variable",
-          "type": "u16"
+          "type": "var",
+          "default": "VAR_SPECIAL_RESULT"
         }
       ],
       "notes": "Crashes if OpenTouchScreen is not used previously."
