@@ -6554,7 +6554,7 @@
         }
       ]
     },
-    "CMD_481": {
+    "BattleTower_SendCommMessage": {
       "type": "script_cmd",
       "id": 481,
       "legacy_name": "CMD_481",
@@ -6587,7 +6587,7 @@
         }
       ]
     },
-    "CMD_483": {
+    "GetBattleTowerMatchIndices": {
       "type": "script_cmd",
       "id": 483,
       "legacy_name": "CMD_483",
@@ -6603,7 +6603,7 @@
         }
       ]
     },
-    "CMD_484": {
+    "BattleTower_CheckHasMatchListData": {
       "type": "script_cmd",
       "id": 484,
       "legacy_name": "CMD_484",

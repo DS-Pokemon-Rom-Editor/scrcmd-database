@@ -4,7 +4,7 @@
     "generated_at": "2026-04-12T19:04:03.528550+00:00",
     "generated_from": "hgss_scrcmd_database.json",
     "decomp_repo": "pret/pokeheartgold",
-    "decomp_commit": "9d8b7591f09b65804da2fb2dfd56f320633e0d36"
+    "decomp_commit": "8b64f1e27998b3fd16611f1b8a2c31e0fc5796fa"
   },
   "commands": {
     "Noop": {
@@ -2597,7 +2597,7 @@
       "type": "script_cmd",
       "id": 186,
       "legacy_name": "CyclingRoad",
-      "description": "If `lock` is 1, the player's bike state will be locked, meaning they cannot mount or dismount their bike; otherwise, if `lock` is any other value, the bike state will be unlocked. The main use for this command was to block the player from dismounting their bike while they were on Cycling Road.",
+      "description": "If `lock` is 1, the player's bike state will be locked, meaning they cannot mount or dismount their bike// otherwise, if `lock` is any other value, the bike state will be unlocked. The main use for this command was to block the player from dismounting their bike while they were on Cycling Road.",
       "params": [
         {
           "name": "action",
@@ -2957,7 +2957,7 @@
       "type": "script_cmd",
       "id": 211,
       "legacy_name": "GetSwarmInfo",
-      "description": "Stores the current swarm’s map header ID in Header Variable and Pokémon species ID in Species Variable.",
+      "description": "Stores the current swarm\u2019s map header ID in Header Variable and Pok\u00e9mon species ID in Species Variable.",
       "params": [
         {
           "name": "header_variable",
@@ -3117,7 +3117,7 @@
       "type": "script_cmd",
       "id": 221,
       "legacy_name": "CheckDefeatedPokemon",
-      "description": "Stores 0 in Result Variable if the wild Pokémon was defeated or caught, or 1 otherwise.",
+      "description": "Stores 0 in Result Variable if the wild Pok\u00e9mon was defeated or caught, or 1 otherwise.",
       "params": [
         {
           "name": "result_variable",
@@ -3522,7 +3522,7 @@
       "type": "script_cmd",
       "id": 250,
       "legacy_name": "WildBattleNoButtons",
-      "description": "Starts a wild battle against the specified Pokémon species and level, with the Bag, Run and Pokémon buttons disabled.",
+      "description": "Starts a wild battle against the specified Pok\u00e9mon species and level, with the Bag, Run and Pok\u00e9mon buttons disabled.",
       "params": [
         {
           "name": "species_id",
@@ -5652,7 +5652,7 @@
       "type": "script_cmd",
       "id": 410,
       "legacy_name": "CMD_410",
-      "description": "Initializes a Battle Tower challenge. If resume_previous is 0, starts a new challenge using challenge_mode: 0 = Singles (3 Pokémon), 1 = Doubles (4 Pokémon), 2 = Multi with an NPC partner (2 Pokémon), 3 = Multi with a link partner (2 Pokémon), 4 = Wi-Fi (3 Pokémon), 5 = Wi-Fi practice (3 Pokémon). If resume_previous is nonzero, restores the saved challenge and ignores challenge_mode.",
+      "description": "Initializes a Battle Tower challenge. If resume_previous is 0, starts a new challenge using challenge_mode: 0 = Singles (3 Pok\u00e9mon), 1 = Doubles (4 Pok\u00e9mon), 2 = Multi with an NPC partner (2 Pok\u00e9mon), 3 = Multi with a link partner (2 Pok\u00e9mon), 4 = Wi-Fi (3 Pok\u00e9mon), 5 = Wi-Fi practice (3 Pok\u00e9mon). If resume_previous is nonzero, restores the saved challenge and ignores challenge_mode.",
       "params": [
         {
           "name": "resume_previous",
@@ -5663,7 +5663,7 @@
           "type": "u16"
         }
       ],
-      "notes": "Team sizes specify how many Pokémon the player selects. Vanilla scripts resume with ScrCmd_410 1, 65535; the second parameter is ignored when resuming."
+      "notes": "Team sizes specify how many Pok\u00e9mon the player selects. Vanilla scripts resume with ScrCmd_410 1, 65535; the second parameter is ignored when resuming."
     },
     "ScrCmd_411": {
       "type": "script_cmd",
@@ -5691,13 +5691,13 @@
           "type": "u16"
         }
       ],
-      "notes": "Unused operands may be 0. Party slots and selection positions are zero-based.\n1: Check whether the party contains Argument eligible Pokémon (0 = challenge team size), excluding Eggs and banned species/forms and disallowing duplicate species or held items. Result: 1 eligible, 0 otherwise.\n2: Reset game.\n3: Clear saved challenge.\n4: Check saved challenge can resume.\n5/6: Set return location/clear return flag.\n8: Get saved streak for mode Argument.\n9: Apply Wi-Fi rank demotion; Result: 1 if demoted.\n10: Get Wi-Fi rank.\n11: Set pending-upload flag to Argument (0 off, nonzero on).\n12: Get pending-upload flag.\n14: Clear interrupted challenge state; return its mode.\n15: Check downloaded Wi-Fi room data exists.\n16: Nintendo WFC: Argument 0 download opponents, 1 upload results, 2 download leader history. Result variable is input/output.\n30: Open team selection using the initialized team size.\n31: Accept selection and free menu data; Result: 1 accepted, 0 cancelled/rejected.\n32: Check selected team; Result: 0 valid, 1 duplicate species, 2 duplicate held item.\n35: Check seven-battle set complete.\n37/38: Record partial/completed set progress.\n39: Store challenge for resumption; save game separately.\n41: Get opponent overworld graphic; Argument: opponent index.\n43: Get challenge mode.\n45: Get Palmer-defeat state; Result: 0 none, 1 Silver battle, 2 Gold battle.\n47: Performs a streak-threshold check but does not return its result.\n48/49: Award Palmer/other Tower ribbons; Result: 1 if any newly awarded.\n50/51: Set partner ID to Argument/get partner ID. IDs: 0–4 NPC partners, 5 male link partner, 6 female link partner.\n52: Generate opponent trainers.\n53: Get party slot at selection position Argument.\n54: Increase Wi-Fi rank; Result: 1 if increased.\n55: Get graphic/ID; Argument: 0 player graphic, 1 partner graphic, 2 partner ID.\n56: Generate NPC partner teams.\n57: Initialize/restore Tower RNG; return derived value.\n58: Unknown.\n100: Check no Tower challenge is initialized."
+      "notes": "Unused operands may be 0. Party slots and selection positions are zero-based.\n1: Check whether the party contains Argument eligible Pok\u00e9mon (0 = challenge team size), excluding Eggs and banned species/forms and disallowing duplicate species or held items. Result: 1 eligible, 0 otherwise.\n2: Reset game.\n3: Clear saved challenge.\n4: Check saved challenge can resume.\n5/6: Set return location/clear return flag.\n8: Get saved streak for mode Argument.\n9: Apply Wi-Fi rank demotion; Result: 1 if demoted.\n10: Get Wi-Fi rank.\n11: Set pending-upload flag to Argument (0 off, nonzero on).\n12: Get pending-upload flag.\n14: Clear interrupted challenge state; return its mode.\n15: Check downloaded Wi-Fi room data exists.\n16: Nintendo WFC: Argument 0 download opponents, 1 upload results, 2 download leader history. Result variable is input/output.\n30: Open team selection using the initialized team size.\n31: Accept selection and free menu data; Result: 1 accepted, 0 cancelled/rejected.\n32: Check selected team; Result: 0 valid, 1 duplicate species, 2 duplicate held item.\n35: Check seven-battle set complete.\n37/38: Record partial/completed set progress.\n39: Store challenge for resumption; save game separately.\n41: Get opponent overworld graphic; Argument: opponent index.\n43: Get challenge mode.\n45: Get Palmer-defeat state; Result: 0 none, 1 Silver battle, 2 Gold battle.\n47: Performs a streak-threshold check but does not return its result.\n48/49: Award Palmer/other Tower ribbons; Result: 1 if any newly awarded.\n50/51: Set partner ID to Argument/get partner ID. IDs: 0\u20134 NPC partners, 5 male link partner, 6 female link partner.\n52: Generate opponent trainers.\n53: Get party slot at selection position Argument.\n54: Increase Wi-Fi rank; Result: 1 if increased.\n55: Get graphic/ID; Argument: 0 player graphic, 1 partner graphic, 2 partner ID.\n56: Generate NPC partner teams.\n57: Initialize/restore Tower RNG; return derived value.\n58: Unknown.\n100: Check no Tower challenge is initialized."
     },
     "ScrCmd_413": {
       "type": "script_cmd",
       "id": 413,
       "legacy_name": "CMD_413",
-      "description": "Gets the species and first move of the specified Pokémon in an NPC Tower partner's generated team.",
+      "description": "Gets the species and first move of the specified Pok\u00e9mon in an NPC Tower partner's generated team.",
       "params": [
         {
           "name": "partner_id",
@@ -5716,7 +5716,7 @@
           "type": "u16"
         }
       ],
-      "notes": "Partner IDs are 0–4. Pokémon indices are 0–1."
+      "notes": "Partner IDs are 0\u20134. Pok\u00e9mon indices are 0\u20131."
     },
     "ScrCmd_414": {
       "type": "script_cmd",
@@ -5742,7 +5742,7 @@
           "type": "u16"
         }
       ],
-      "notes": "Does not claim the trophy. Checks in Bronze/Silver/Gold order. Results 4–6: meaning unknown. Vanilla scripts use any nonzero result to show the trophy attendant."
+      "notes": "Does not claim the trophy. Checks in Bronze/Silver/Gold order. Results 4\u20136: meaning unknown. Vanilla scripts use any nonzero result to show the trophy attendant."
     },
     "ScrCmd_416": {
       "type": "script_cmd",
@@ -5763,13 +5763,13 @@
           "type": "u16"
         }
       ],
-      "notes": "Operation: 0 = send player gender, selected Pokémon species and round progress; 1 = send opponent trainer list; 2 = send the status value in Argument. Argument is unused for operations 0/1. Used with command 417 to wait for and process partner data."
+      "notes": "Operation: 0 = send player gender, selected Pok\u00e9mon species and round progress; 1 = send opponent trainer list; 2 = send the status value in Argument. Argument is unused for operations 0/1. Used with command 417 to wait for and process partner data."
     },
     "ScrCmd_417": {
       "type": "script_cmd",
       "id": 417,
       "legacy_name": "CMD_417",
-      "description": "Waits for and processes the linked player’s Battle Tower Multi Battle data. Stores the operation’s result in Result Variable.",
+      "description": "Waits for and processes the linked player\u2019s Battle Tower Multi Battle data. Stores the operation\u2019s result in Result Variable.",
       "params": [
         {
           "name": "operation",
@@ -5780,13 +5780,13 @@
           "type": "u16"
         }
       ],
-      "notes": "Operation 0: receive partner gender, team species and round progress; Result: 0 no duplicate species, 1 first selected Pokémon matches a partner species, 2 second matches, 3 both match. Operation 1: receive opponent trainer list; Result has no consistent meaning and is ignored by vanilla scripts. Operation 2: receive status; Result: 1 if either player’s status is set, otherwise 0. Used with ScrCmd_416."
+      "notes": "Operation 0: receive partner gender, team species and round progress; Result: 0 no duplicate species, 1 first selected Pok\u00e9mon matches a partner species, 2 second matches, 3 both match. Operation 1: receive opponent trainer list; Result has no consistent meaning and is ignored by vanilla scripts. Operation 2: receive status; Result: 1 if either player\u2019s status is set, otherwise 0. Used with ScrCmd_416."
     },
     "ScrCmd_418": {
       "type": "script_cmd",
       "id": 418,
       "legacy_name": "CMD_418",
-      "description": "Stores the downloaded Wi-Fi past leader history’s rank in Rank Variable and Battle Room number in Room Variable.",
+      "description": "Stores the downloaded Wi-Fi past leader history\u2019s rank in Rank Variable and Battle Room number in Room Variable.",
       "params": [
         {
           "name": "rank_variable",
@@ -6304,7 +6304,7 @@
         }
       ]
     },
-    "ScrCmd_452": {
+    "DrawPokemonPicFromSpecies": {
       "type": "script_cmd",
       "id": 452,
       "legacy_name": "ShowPokemonPic",
@@ -6321,7 +6321,7 @@
       ],
       "notes": "0 = Male or Genderless; 1 = Female"
     },
-    "ScrCmd_453": {
+    "ErasePokemonPic": {
       "type": "script_cmd",
       "id": 453,
       "legacy_name": "HidePokemonPic",
@@ -6445,7 +6445,7 @@
       "type": "script_cmd",
       "id": 463,
       "legacy_name": "EnableMassOutbreaks",
-      "description": "Enables wild Pokémon swarms (mass outbreaks).",
+      "description": "Enables wild Pok\u00e9mon swarms (mass outbreaks).",
       "params": []
     },
     "CreateRoamer": {
@@ -7862,7 +7862,7 @@
       ],
       "notes": "Used in the script with Latias/Latios in Pewter City to check if the event is active. Mode must be 0 or 1. 0 is only used, so for vanilla purposes, this command checks if variable 0x4043 is equal to 0x06F2."
     },
-    "ScrCmd_547": {
+    "DrawPokemonPicFromPartyMon": {
       "type": "script_cmd",
       "id": 547,
       "legacy_name": "CMD_547",
@@ -7874,14 +7874,14 @@
         }
       ]
     },
-    "ScrCmd_548": {
+    "AnimatePokemonPic": {
       "type": "script_cmd",
       "id": 548,
       "legacy_name": "CMD_548",
       "description": "",
       "params": []
     },
-    "ScrCmd_549": {
+    "WaitAnimatePokemonPic": {
       "type": "script_cmd",
       "id": 549,
       "legacy_name": "CMD_549",
@@ -9000,13 +9000,13 @@
           "type": "u16"
         }
       ],
-      "notes": "Modes: 0 Singles (1 Pokémon), 1 Doubles (2 Pokémon), 2 Multi (1 Pokémon per player).\n0: Check eligibility for Argument Pokémon; Result: 1 eligible, 0 otherwise. Requires level 30 or higher; a two-Pokémon team must have matching species.\n1: Check whether mode Argument has an ongoing saved streak.\n2: Store the species associated with mode Argument’s saved streak in Result Variable.\n3: Clear the ongoing streak for mode Argument; Result unused.\n4: Open team selection for mode Argument; Result unused. Command 635 reads the selection."
+      "notes": "Modes: 0 Singles (1 Pok\u00e9mon), 1 Doubles (2 Pok\u00e9mon), 2 Multi (1 Pok\u00e9mon per player).\n0: Check eligibility for Argument Pok\u00e9mon; Result: 1 eligible, 0 otherwise. Requires level 30 or higher; a two-Pok\u00e9mon team must have matching species.\n1: Check whether mode Argument has an ongoing saved streak.\n2: Store the species associated with mode Argument\u2019s saved streak in Result Variable.\n3: Clear the ongoing streak for mode Argument; Result unused.\n4: Open team selection for mode Argument; Result unused. Command 635 reads the selection."
     },
     "ScrCmd_634": {
       "type": "script_cmd",
       "id": 634,
       "legacy_name": "CMD_634",
-      "description": "Exchanges the supplied Pokémon species ID with the linked player and waits for their selection. Stores 0 in Result Variable if the species match, or 1 if they differ.",
+      "description": "Exchanges the supplied Pok\u00e9mon species ID with the linked player and waits for their selection. Stores 0 in Result Variable if the species match, or 1 if they differ.",
       "params": [
         {
           "name": "species_id",
@@ -9022,7 +9022,7 @@
       "type": "script_cmd",
       "id": 635,
       "legacy_name": "CMD_635",
-      "description": "Stores the selected Pokémon’s party slots in First Variable and Second Variable, using 0 for the first party slot. Stores 255 in First Variable if selection was cancelled.",
+      "description": "Stores the selected Pok\u00e9mon\u2019s party slots in First Variable and Second Variable, using 0 for the first party slot. Stores 255 in First Variable if selection was cancelled.",
       "params": [
         {
           "name": "first_slot_variable",
@@ -9033,7 +9033,7 @@
           "type": "u16"
         }
       ],
-      "notes": "Used after ScrCmd_633 operation 4. Singles/Multi select one Pokémon and set Second Variable to 0. On cancellation, Second Variable is unchanged. Consumes the selection result; it cannot be read again."
+      "notes": "Used after ScrCmd_633 operation 4. Singles/Multi select one Pok\u00e9mon and set Second Variable to 0. On cancellation, Second Variable is unchanged. Consumes the selection result; it cannot be read again."
     },
     "ScrCmd_636": {
       "type": "script_cmd",
@@ -9067,13 +9067,13 @@
           "type": "u16"
         }
       ],
-      "notes": "Modes: 0 Singles (3 Pokémon), 1 Doubles (3 Pokémon), 2 Multi (2 Pokémon per player).\n0: Check eligibility for Argument Pokémon; Result: 1 eligible, 0 otherwise. This check ignores duplicate held items.\n1: Check whether mode Argument has an ongoing saved streak.\n3: Clear the ongoing streak and reset Castle challenge progress for mode Argument; Result unused.\n4: Open team selection for mode Argument; Result unused. Command 639 reads the selection."
+      "notes": "Modes: 0 Singles (3 Pok\u00e9mon), 1 Doubles (3 Pok\u00e9mon), 2 Multi (2 Pok\u00e9mon per player).\n0: Check eligibility for Argument Pok\u00e9mon; Result: 1 eligible, 0 otherwise. This check ignores duplicate held items.\n1: Check whether mode Argument has an ongoing saved streak.\n3: Clear the ongoing streak and reset Castle challenge progress for mode Argument; Result unused.\n4: Open team selection for mode Argument; Result unused. Command 639 reads the selection."
     },
     "ScrCmd_638": {
       "type": "script_cmd",
       "id": 638,
       "legacy_name": "CMD_638",
-      "description": "Exchanges the two supplied Pokémon species IDs with the linked player and waits for their selection. Stores the comparison result in Result Variable: 0 no matching species, 1 the first species matches either partner Pokémon, 2 the second matches, 3 both match.",
+      "description": "Exchanges the two supplied Pok\u00e9mon species IDs with the linked player and waits for their selection. Stores the comparison result in Result Variable: 0 no matching species, 1 the first species matches either partner Pok\u00e9mon, 2 the second matches, 3 both match.",
       "params": [
         {
           "name": "first_species_id",
@@ -9093,7 +9093,7 @@
       "type": "script_cmd",
       "id": 639,
       "legacy_name": "CMD_639",
-      "description": "Stores the selected Pokémon’s party slots in First Variable, Second Variable and Third Variable, using 0 for the first party slot. Stores 255 in First Variable if selection was cancelled.",
+      "description": "Stores the selected Pok\u00e9mon\u2019s party slots in First Variable, Second Variable and Third Variable, using 0 for the first party slot. Stores 255 in First Variable if selection was cancelled.",
       "params": [
         {
           "name": "first_slot_variable",
@@ -9108,7 +9108,7 @@
           "type": "u16"
         }
       ],
-      "notes": "Used after ScrCmd_637 operation 4. Multi selects two Pokémon and sets Third Variable to 0. On cancellation, Second Variable and Third Variable are unchanged. Consumes the selection result; it cannot be read again."
+      "notes": "Used after ScrCmd_637 operation 4. Multi selects two Pok\u00e9mon and sets Third Variable to 0. On cancellation, Second Variable and Third Variable are unchanged. Consumes the selection result; it cannot be read again."
     },
     "ScrCmd_640": {
       "type": "script_cmd",
@@ -9161,13 +9161,13 @@
           "type": "u16"
         }
       ],
-      "notes": "Modes: 0 Singles (3 Pokémon), 1 Doubles (3 Pokémon), 2 Multi (2 Pokémon per player).\n0: Check eligibility for Argument Pokémon; Result: 1 eligible, 0 otherwise. This check ignores duplicate held items.\n1: Check whether mode Argument has an ongoing saved streak.\n3: Clear the ongoing streak for mode Argument; Result unused.\n4: Open team selection for mode Argument; Result unused. Command 645 reads the selection."
+      "notes": "Modes: 0 Singles (3 Pok\u00e9mon), 1 Doubles (3 Pok\u00e9mon), 2 Multi (2 Pok\u00e9mon per player).\n0: Check eligibility for Argument Pok\u00e9mon; Result: 1 eligible, 0 otherwise. This check ignores duplicate held items.\n1: Check whether mode Argument has an ongoing saved streak.\n3: Clear the ongoing streak for mode Argument; Result unused.\n4: Open team selection for mode Argument; Result unused. Command 645 reads the selection."
     },
     "ScrCmd_644": {
       "type": "script_cmd",
       "id": 644,
       "legacy_name": "CMD_644",
-      "description": "Exchanges the two supplied Pokémon species IDs with the linked player and waits for their selection. Stores the comparison result in Result Variable: 0 no matching species, 1 the first species matches either partner Pokémon, 2 the second matches, 3 both match.",
+      "description": "Exchanges the two supplied Pok\u00e9mon species IDs with the linked player and waits for their selection. Stores the comparison result in Result Variable: 0 no matching species, 1 the first species matches either partner Pok\u00e9mon, 2 the second matches, 3 both match.",
       "params": [
         {
           "name": "first_species_id",
@@ -9187,7 +9187,7 @@
       "type": "script_cmd",
       "id": 645,
       "legacy_name": "CMD_645",
-      "description": "Stores the selected Pokémon’s party slots in First Variable, Second Variable and Third Variable, using 0 for the first party slot. Stores 255 in First Variable if selection was cancelled.",
+      "description": "Stores the selected Pok\u00e9mon\u2019s party slots in First Variable, Second Variable and Third Variable, using 0 for the first party slot. Stores 255 in First Variable if selection was cancelled.",
       "params": [
         {
           "name": "first_slot_variable",
@@ -9202,7 +9202,7 @@
           "type": "u16"
         }
       ],
-      "notes": "Used after ScrCmd_643 operation 4. Multi selects two Pokémon and sets Third Variable to 0. On cancellation, Second Variable and Third Variable are unchanged. Consumes the selection result; it cannot be read again."
+      "notes": "Used after ScrCmd_643 operation 4. Multi selects two Pok\u00e9mon and sets Third Variable to 0. On cancellation, Second Variable and Third Variable are unchanged. Consumes the selection result; it cannot be read again."
     },
     "ScrCmd_646": {
       "type": "script_cmd",
@@ -9850,7 +9850,7 @@
       "type": "script_cmd",
       "id": 686,
       "legacy_name": "WildBattleFateful",
-      "description": "Starts a wild battle against the specified Pokémon species and level. The generated Pokémon has the fateful-encounter flag set.",
+      "description": "Starts a wild battle against the specified Pok\u00e9mon species and level. The generated Pok\u00e9mon has the fateful-encounter flag set.",
       "params": [
         {
           "name": "species_id",
@@ -11875,7 +11875,7 @@
       "type": "script_cmd",
       "id": 849,
       "legacy_name": "TextTrainerClass",
-      "description": "Stores the specified trainer class name with an indefinite article in String Buffer, such as “a Youngster”.",
+      "description": "Stores the specified trainer class name with an indefinite article in String Buffer, such as \u201ca Youngster\u201d.",
       "params": [
         {
           "name": "string_buffer",
@@ -18892,7 +18892,7 @@
     "FLAG_GOT_BRIGHTPOWDER_FROM_MARY": {
       "id": 145
     },
-    "FLAG_UNK_092": {
+    "FLAG_RECEIVED_PLATE_FROM_AQUA_CAPTAIN_THIS_TRIP": {
       "id": 146
     },
     "FLAG_UNK_093": {
@@ -18916,7 +18916,7 @@
     "FLAG_MET_PASSERBY_BOY": {
       "id": 153
     },
-    "FLAG_UNK_09A": {
+    "FLAG_WATCHED_CATCHING_TUTORIAL": {
       "id": 154
     },
     "FLAG_OPENED_GOLDENROD_PURPLE_GATE": {
@@ -20065,7 +20065,7 @@
     "FLAG_UNK_216": {
       "id": 534
     },
-    "FLAG_UNK_217": {
+    "FLAG_HIDE_SS_AQUA_CAPTAINS_ROOM_GRANDDAUGHTER": {
       "id": 535
     },
     "FLAG_UNK_218": {
@@ -24508,7 +24508,7 @@
     "FLAG_UNK_ABA": {
       "id": 2746
     },
-    "FLAG_UNK_ABB": {
+    "FLAG_DAILY_RECEIVED_PLATE_FROM_AQUA_CAPTAIN": {
       "id": 2747
     },
     "FLAG_DAILY_GOT_SHOCK_RIBBON": {
@@ -25836,7 +25836,7 @@
     "VAR_UNK_40CA": {
       "id": 16586
     },
-    "VAR_UNK_40CB": {
+    "VAR_SCENE_SS_AQUA": {
       "id": 16587
     },
     "VAR_UNK_40CC": {
@@ -25998,7 +25998,7 @@
     "VAR_UNK_4100": {
       "id": 16640
     },
-    "VAR_UNK_4101": {
+    "VAR_RECEIVED_PLATES_COUNT": {
       "id": 16641
     },
     "VAR_UNK_4102": {
