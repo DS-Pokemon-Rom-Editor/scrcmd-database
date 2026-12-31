@@ -2987,7 +2987,7 @@
       "type": "script_cmd",
       "id": 213,
       "legacy_name": "TrainerBattle",
-      "description": "Starts a battle against Trainer 1 and, if Trainer 2 is neither 0 nor the same as Trainer 1, a double battle against both. Continues without warping to Pokemon Center/home if Result is equal to 1. Singles: opponent trainer's first party member enters from side if final param <> 0, otherwise by ball throw animation.",
+      "description": "Starts a battle against Trainer 1 and, if Trainer 2 is neither 0 nor the same as Trainer 1, a double battle against both. Continues without warping to Pokemon Center/home if Result is equal to 1. Singles: opponent trainer's first party member enters from side if final param not equal to 0, otherwise by ball throw animation.",
       "params": [
         {
           "name": "trainer_1",
@@ -8082,7 +8082,7 @@
       "type": "script_cmd",
       "id": 562,
       "legacy_name": "Battle2vs2",
-      "description": "Starts a double battle with Partner Trainer ID versus Trainer 1 ID and Trainer 2 ID. Partner trainer's first party member enters from side if final param <> 0, otherwise by ball throw animation.",
+      "description": "Starts a double battle with Partner Trainer ID versus Trainer 1 ID and Trainer 2 ID. Partner trainer's first party member enters from side if final param not equal to 0, otherwise by ball throw animation.",
       "params": [
         {
           "name": "partner_trainer_id",
